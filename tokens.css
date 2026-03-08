@@ -1,0 +1,122 @@
+/* ============================================================
+   TOKENS.CSS — Design Tokens en tres niveles
+   Componente: Barra de Navegación Principal
+   ============================================================ */
+
+/* ============================================================
+   NIVEL 1 · TOKENS GLOBALES
+   Valores puros, sin contexto semántico.
+   Regla: nunca se usan directamente en componentes.
+   ============================================================ */
+:root {
+  /* Paleta Purple — 3 tonos */
+  --color-purple-900: #1A0A1A;
+  --color-purple-700: #4D004D;
+  --color-purple-500: #800080;
+  --color-purple-300: #B266B2;
+  --color-purple-100: #E6B3E6;
+
+  /* Paleta Neutral — 3 tonos */
+  --color-neutral-900: #0D0D0D;
+  --color-neutral-100: #F5F0F5;
+  --color-neutral-000: #FFFFFF;
+
+  /* Espaciado — escala de 4px */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+  --space-2xl: 64px;
+
+  /* Tipografía */
+  --font-size-sm:   0.75rem;   /* 12px */
+  --font-size-base: 0.875rem;  /* 14px */
+  --font-size-lg:   1rem;      /* 16px */
+
+  /* Familias tipográficas */
+  --font-family-section:    'Bungee Inline', cursive;
+  --font-family-subsection: 'Unica One', sans-serif;
+
+  /* Pesos */
+  --font-weight-regular: 400;
+  --font-weight-bold:    700;
+
+  /* Transiciones */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+
+  /* Radios */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+
+/* ============================================================
+   NIVEL 2 · TOKENS SEMÁNTICOS
+   Dan significado a los globales. Cambian con el tema.
+   Regla: aquí se concentran todos los cambios de theming.
+   ============================================================ */
+:root {
+  /* Colores semánticos — tema oscuro (default) */
+  --color-primary:       var(--color-purple-500);
+  --color-primary-hover: var(--color-purple-700);
+  --color-secondary:     var(--color-purple-300);
+  --color-surface:       var(--color-purple-900);
+  --color-text:          var(--color-neutral-100);
+  --color-text-muted:    var(--color-purple-300);
+  --color-border:        var(--color-purple-500);
+
+  /* Estado seleccionado */
+  --color-text-selected: var(--color-purple-100);
+  --color-active-line:   var(--color-purple-300);
+
+  /* Estado disabled */
+  --opacity-disabled: 0.4;
+}
+
+
+/* ============================================================
+   NIVEL 3 · TOKENS DE COMPONENTE
+   Específicos a la barra de navegación.
+   Referencian el nivel semántico.
+   Regla: cambiar un token semántico actualiza todos los
+          componentes que lo referencian.
+   ============================================================ */
+:root {
+  /* Navbar — contenedor */
+  --nav-bg:            var(--color-surface);
+  --nav-border-bottom: var(--color-border);
+  --nav-height:        64px;
+  --nav-padding-x:     var(--space-xl);
+
+  /* Navbar — ítems */
+  --nav-item-color:        var(--color-text);
+  --nav-item-color-active: var(--color-text-selected);
+  --nav-item-color-hover:  var(--color-text);
+  --nav-item-bg-hover:     var(--color-primary-hover);
+  --nav-item-font:         var(--font-family-section);
+  --nav-item-font-size:    var(--font-size-base);
+  --nav-item-padding:      var(--space-sm) var(--space-md);
+  --nav-item-active-line:  var(--color-active-line);
+
+  /* Navbar — submenú */
+  --nav-dropdown-bg:      var(--color-surface);
+  --nav-dropdown-border:  var(--color-secondary);
+  --nav-dropdown-shadow:  var(--shadow-md);
+  --nav-dropdown-font:    var(--font-family-subsection);
+  --nav-dropdown-font-size: var(--font-size-sm);
+
+  /* Navbar — botón de sesión */
+  --nav-btn-bg:        var(--color-primary);
+  --nav-btn-bg-hover:  var(--color-primary-hover);
+  --nav-btn-color:     var(--color-text);
+  --nav-btn-font:      var(--font-family-section);
+  --nav-btn-font-size: var(--font-size-base);
+  --nav-btn-radius:    var(--radius-sm);
+  --nav-btn-padding:   var(--space-sm) var(--space-lg);
+}

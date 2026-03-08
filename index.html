@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barra de Navegación Principal — Versión Moderna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Inline&family=Unica+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    /* ── Reset mínimo ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: var(--font-family-subsection);
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-height);
+      padding: 0 var(--nav-padding-x);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--nav-border-bottom);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* ── Logo ── */
+    .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--nav-item-font);
+      font-size: var(--font-size-lg);
+      color: var(--color-secondary);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .navbar__logo-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-primary);
+      border-radius: var(--radius-sm);
+    }
+
+    .navbar__logo-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--color-text);
+    }
+
+    /* ── Nav items list ── */
+    .navbar__nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      list-style: none;
+      height: 100%;
+    }
+
+    /* ── Nav item ── */
+    .nav-item {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-item__btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--nav-item-padding);
+      font-family: var(--nav-item-font);
+      font-size: var(--nav-item-font-size);
+      color: var(--nav-item-color);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      position: relative;
+      height: 100%;
+      transition: color var(--transition-fast), background var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    /* Línea inferior activa */
+    .nav-item__btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: var(--space-md);
+      right: var(--space-md);
+      height: 2px;
+      background: var(--nav-item-active-line);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .nav-item__btn:hover {
+      color: var(--nav-item-color-hover);
+      background: var(--nav-item-bg-hover);
+    }
+
+    .nav-item__btn.is-active {
+      color: var(--nav-item-color-active);
+    }
+
+    .nav-item__btn.is-active::after {
+      opacity: 1;
+    }
+
+    /* Ícono desplegable */
+    .nav-item__chevron {
+      width: 12px;
+      height: 12px;
+      transition: transform var(--transition-fast);
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+
+    .nav-item.is-open .nav-item__chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Estado disabled */
+    .nav-item__btn:disabled,
+    .nav-item__btn.is-disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ── Dropdown ── */
+    .nav-item__dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 180px;
+      background: var(--nav-dropdown-bg);
+      border: 1px solid var(--nav-dropdown-border);
+      box-shadow: var(--nav-dropdown-shadow);
+      border-radius: var(--radius-sm);
+      padding: var(--space-xs) 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition:
+        opacity var(--transition-fast),
+        visibility var(--transition-fast),
+        transform var(--transition-fast);
+      z-index: 200;
+    }
+
+    .nav-item.is-open .nav-item__dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-item__dropdown-item {
+      display: block;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--nav-dropdown-font);
+      font-size: var(--nav-dropdown-font-size);
+      color: var(--color-text-muted);
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      letter-spacing: 0.04em;
+      transition: color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .nav-item__dropdown-item:hover {
+      color: var(--color-text);
+      background: var(--nav-item-bg-hover);
+    }
+
+    /* ── Botón sesión ── */
+    .navbar__session-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--nav-btn-padding);
+      background: var(--nav-btn-bg);
+      color: var(--nav-btn-color);
+      border: none;
+      border-radius: var(--nav-btn-radius);
+      font-family: var(--nav-btn-font);
+      font-size: var(--nav-btn-font-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .navbar__session-btn:hover {
+      background: var(--nav-btn-bg-hover);
+    }
+
+    .navbar__session-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ── Demo page ── */
+    .demo-page {
+      padding: var(--space-xl);
+      text-align: center;
+    }
+
+    .demo-page h1 {
+      font-family: var(--font-family-section);
+      font-size: 2rem;
+      color: var(--color-secondary);
+      margin-bottom: var(--space-md);
+    }
+
+    .demo-page p {
+      font-family: var(--font-family-subsection);
+      color: var(--color-text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .states-demo {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: var(--space-xl);
+      padding: var(--space-lg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .states-demo h2 {
+      width: 100%;
+      font-family: var(--font-family-subsection);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-sm);
+    }
+
+    .demo-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--nav-item-padding);
+      font-family: var(--nav-item-font);
+      font-size: var(--nav-item-font-size);
+      color: var(--nav-item-color);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .demo-btn.state-active {
+      color: var(--nav-item-color-active);
+      border-bottom: 2px solid var(--nav-item-active-line);
+    }
+
+    .demo-btn.state-disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    .state-label {
+      font-family: var(--font-family-subsection);
+      font-size: 10px;
+      color: var(--color-text-muted);
+      display: block;
+      text-align: center;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .state-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR COMPONENT
+  ════════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Navegación principal">
+
+    <!-- Logo -->
+    <a href="#" class="navbar__logo" aria-label="Inicio">
+      <span class="navbar__logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2L13 6 8 8.8 3 6l5-2.8zM2 7.3l5 2.8v4.6L2 12V7.3zm6 7.4V9.9l5-2.6V12l-5 2.7z"/>
+        </svg>
+      </span>
+      SISTEMA
+    </a>
+
+    <!-- Ítems de navegación -->
+    <ul class="navbar__nav" role="list">
+
+      <!-- Ítem sin submenú, activo -->
+      <li class="nav-item">
+        <button class="nav-item__btn is-active" aria-current="page">
+          Inicio
+        </button>
+      </li>
+
+      <!-- Ítem con submenú -->
+      <li class="nav-item" id="item-explorar">
+        <button
+          class="nav-item__btn"
+          aria-haspopup="true"
+          aria-expanded="false"
+          onclick="toggleDropdown('item-explorar')"
+        >
+          Explorar
+          <svg class="nav-item__chevron" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 4l4 4 4-4"/>
+          </svg>
+        </button>
+        <div class="nav-item__dropdown" role="menu">
+          <button class="nav-item__dropdown-item" role="menuitem">Categorías</button>
+          <button class="nav-item__dropdown-item" role="menuitem">Novedades</button>
+          <button class="nav-item__dropdown-item" role="menuitem">Destacados</button>
+        </div>
+      </li>
+
+      <!-- Ítem con submenú -->
+      <li class="nav-item" id="item-recursos">
+        <button
+          class="nav-item__btn"
+          aria-haspopup="true"
+          aria-expanded="false"
+          onclick="toggleDropdown('item-recursos')"
+        >
+          Recursos
+          <svg class="nav-item__chevron" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 4l4 4 4-4"/>
+          </svg>
+        </button>
+        <div class="nav-item__dropdown" role="menu">
+          <button class="nav-item__dropdown-item" role="menuitem">Documentación</button>
+          <button class="nav-item__dropdown-item" role="menuitem">Tutoriales</button>
+          <button class="nav-item__dropdown-item" role="menuitem">API</button>
+        </div>
+      </li>
+
+      <!-- Ítem disabled -->
+      <li class="nav-item">
+        <button class="nav-item__btn is-disabled" disabled aria-disabled="true">
+          Comunidad
+        </button>
+      </li>
+
+    </ul>
+
+    <!-- Botón de sesión -->
+    <button class="navbar__session-btn" aria-label="Iniciar sesión">
+      <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 8a3 3 0 100-6 3 3 0 000 6zm-5 6a5 5 0 0110 0H3z"/>
+      </svg>
+      Iniciar sesión
+    </button>
+
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       DEMO DE ESTADOS
+  ════════════════════════════════════════ -->
+  <main class="demo-page">
+    <h1>Barra de Navegación Principal</h1>
+    <p>Versión moderna. Interactúa con los ítems de la barra superior para probar los estados.</p>
+
+    <div class="states-demo" aria-label="Demostración de estados">
+      <h2>Estados del botón de navegación</h2>
+
+      <div class="state-wrapper">
+        <button class="demo-btn">Default</button>
+        <span class="state-label">default</span>
+      </div>
+
+      <div class="state-wrapper">
+        <button class="demo-btn state-active">Activo</button>
+        <span class="state-label">active</span>
+      </div>
+
+      <div class="state-wrapper">
+        <button class="demo-btn state-disabled" disabled aria-disabled="true">Disabled</button>
+        <span class="state-label">disabled</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleDropdown(id) {
+      const item = document.getElementById(id);
+      const isOpen = item.classList.contains('is-open');
+
+      // Cerrar todos
+      document.querySelectorAll('.nav-item.is-open').forEach(el => {
+        el.classList.remove('is-open');
+        el.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'false');
+      });
+
+      // Abrir el actual si estaba cerrado
+      if (!isOpen) {
+        item.classList.add('is-open');
+        item.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    // Cerrar al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-item')) {
+        document.querySelectorAll('.nav-item.is-open').forEach(el => {
+          el.classList.remove('is-open');
+          el.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

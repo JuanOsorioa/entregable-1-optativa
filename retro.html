@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barra de Navegación — Versión Retro (Mac System 1, 1984)</title>
+  <style>
+    /* ============================================================
+       TOKENS RETRO — Solo blanco y negro
+       ============================================================ */
+    :root {
+      --retro-black:  #000000;
+      --retro-white:  #FFFFFF;
+      --retro-grey:   #AAAAAA;
+
+      --space-xs:  4px;
+      --space-sm:  8px;
+      --space-md:  16px;
+      --space-lg:  24px;
+      --space-xl:  40px;
+
+      --font-mono: 'Courier New', Courier, monospace;
+      --font-size-sm:   0.75rem;
+      --font-size-base: 0.875rem;
+      --font-size-lg:   1rem;
+
+      --nav-height:    56px;
+      --nav-padding-x: var(--space-xl);
+      --opacity-disabled: 0.4;
+    }
+
+    /* ============================================================
+       RESTRICCIONES OBLIGATORIAS — Era Macintosh System 1 (1984)
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+      transition: none !important;
+      animation: none !important;
+      text-shadow: none !important;
+      font-family: 'Courier New', Courier, monospace !important;
+    }
+
+    body {
+      background: var(--retro-white);
+      color: var(--retro-black);
+      min-height: 100vh;
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-height);
+      padding: 0 var(--nav-padding-x);
+      background: var(--retro-white);
+      border-bottom: 2px solid var(--retro-black);
+      box-shadow: 2px 2px 0 var(--retro-black);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--font-size-lg);
+      color: var(--retro-black);
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      user-select: none;
+    }
+
+    .navbar__logo-icon {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--retro-black);
+      border: 2px solid var(--retro-black);
+      box-shadow: 2px 2px 0 var(--retro-black);
+      flex-shrink: 0;
+    }
+
+    .navbar__logo-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--retro-white);
+    }
+
+    .navbar__nav {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      height: 100%;
+    }
+
+    .nav-item {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-item__btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--retro-black);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: var(--font-size-base);
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      height: 100%;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    /* Línea activa */
+    .nav-item__btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: var(--space-md);
+      right: var(--space-md);
+      height: 3px;
+      background: var(--retro-black);
+      display: none;
+    }
+
+    /* Hover: inversión B&N */
+    .nav-item__btn:hover {
+      background: var(--retro-black);
+      color: var(--retro-white);
+    }
+
+    .nav-item__btn.is-active {
+      color: var(--retro-black);
+      background: transparent;
+    }
+
+    .nav-item__btn.is-active::after {
+      display: block;
+    }
+
+    .nav-item__btn:disabled,
+    .nav-item__btn.is-disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .nav-item__chevron {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Dropdown */
+    .nav-item__dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 160px;
+      background: var(--retro-white);
+      border: 2px solid var(--retro-black);
+      box-shadow: 2px 2px 0 var(--retro-black);
+      display: none;
+      z-index: 200;
+    }
+
+    .nav-item.is-open .nav-item__dropdown {
+      display: block;
+    }
+
+    .nav-item__dropdown-item {
+      display: block;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--font-size-sm);
+      color: var(--retro-black);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--retro-grey);
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-item__dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .nav-item__dropdown-item:hover {
+      background: var(--retro-black);
+      color: var(--retro-white);
+    }
+
+    .navbar__session-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--retro-black);
+      color: var(--retro-white);
+      border: 2px solid var(--retro-black);
+      box-shadow: 2px 2px 0 var(--retro-black);
+      font-size: var(--font-size-base);
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .navbar__session-btn:hover {
+      background: var(--retro-white);
+      color: var(--retro-black);
+    }
+
+    .navbar__session-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       DEMO PAGE
+       ============================================================ */
+    .demo-page {
+      padding: var(--space-xl);
+    }
+
+    .demo-page h1 {
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-md);
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--retro-black);
+      padding-bottom: var(--space-sm);
+    }
+
+    .demo-page p {
+      font-size: var(--font-size-sm);
+      max-width: 560px;
+      margin-bottom: var(--space-xl);
+      line-height: 1.6;
+    }
+
+    .states-demo {
+      border: 2px solid var(--retro-black);
+      box-shadow: 2px 2px 0 var(--retro-black);
+      padding: var(--space-lg);
+      max-width: 520px;
+      display: flex;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .states-demo h2 {
+      width: 100%;
+      font-size: var(--font-size-sm);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--retro-grey);
+      padding-bottom: var(--space-xs);
+    }
+
+    .state-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .demo-btn {
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--font-size-base);
+      font-weight: bold;
+      color: var(--retro-black);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      position: relative;
+    }
+
+    .demo-btn:hover {
+      background: var(--retro-black);
+      color: var(--retro-white);
+    }
+
+    .demo-btn.state-active {
+      border-bottom: 3px solid var(--retro-black);
+    }
+
+    .demo-btn.state-disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    .state-label {
+      font-size: 10px;
+      color: var(--retro-grey);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .era-badge {
+      position: fixed;
+      bottom: var(--space-md);
+      right: var(--space-md);
+      background: var(--retro-black);
+      color: var(--retro-white);
+      font-size: 9px;
+      padding: 4px 8px;
+      box-shadow: 2px 2px 0 var(--retro-black);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" role="navigation" aria-label="Navegacion principal">
+
+    <a href="#" class="navbar__logo" aria-label="Inicio">
+      <span class="navbar__logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2L13 6 8 8.8 3 6l5-2.8zM2 7.3l5 2.8v4.6L2 12V7.3zm6 7.4V9.9l5-2.6V12l-5 2.7z"/>
+        </svg>
+      </span>
+      SISTEMA
+    </a>
+
+    <ul class="navbar__nav" role="list">
+
+      <li class="nav-item">
+        <button class="nav-item__btn is-active" aria-current="page">Inicio</button>
+      </li>
+
+      <li class="nav-item" id="retro-explorar">
+        <button class="nav-item__btn" aria-haspopup="true" aria-expanded="false"
+          onclick="toggleDropdown('retro-explorar')">
+          Explorar
+          <svg class="nav-item__chevron" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="2,3 8,3 5,7" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="nav-item__dropdown" role="menu">
+          <button class="nav-item__dropdown-item" role="menuitem">Categorias</button>
+          <button class="nav-item__dropdown-item" role="menuitem">Novedades</button>
+          <button class="nav-item__dropdown-item" role="menuitem">Destacados</button>
+        </div>
+      </li>
+
+      <li class="nav-item" id="retro-recursos">
+        <button class="nav-item__btn" aria-haspopup="true" aria-expanded="false"
+          onclick="toggleDropdown('retro-recursos')">
+          Recursos
+          <svg class="nav-item__chevron" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="2,3 8,3 5,7" fill="currentColor"/>
+          </svg>
+        </button>
+        <div class="nav-item__dropdown" role="menu">
+          <button class="nav-item__dropdown-item" role="menuitem">Documentacion</button>
+          <button class="nav-item__dropdown-item" role="menuitem">Tutoriales</button>
+          <button class="nav-item__dropdown-item" role="menuitem">API</button>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <button class="nav-item__btn is-disabled" disabled aria-disabled="true">Comunidad</button>
+      </li>
+
+    </ul>
+
+    <button class="navbar__session-btn" aria-label="Iniciar sesion">
+      <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 8a3 3 0 100-6 3 3 0 000 6zm-5 6a5 5 0 0110 0H3z"/>
+      </svg>
+      Iniciar sesion
+    </button>
+
+  </nav>
+
+  <main class="demo-page">
+    <h1>Barra de Navegacion Principal</h1>
+    <p>
+      Version retro — Apple Macintosh System 1 (1984).<br>
+      Solo blanco y negro. Fuente Courier New. Sin gradientes, sin animaciones,
+      sin border-radius. Hover por inversion de colores. Sombra dura sin blur.
+    </p>
+
+    <div class="states-demo">
+      <h2>Estados del boton de navegacion</h2>
+      <div class="state-wrapper">
+        <button class="demo-btn">Default</button>
+        <span class="state-label">default</span>
+      </div>
+      <div class="state-wrapper">
+        <button class="demo-btn state-active">Activo</button>
+        <span class="state-label">active</span>
+      </div>
+      <div class="state-wrapper">
+        <button class="demo-btn state-disabled" disabled>Disabled</button>
+        <span class="state-label">disabled</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="era-badge">APPLE MACINTOSH SYSTEM 1 — 1984</div>
+
+  <script>
+    function toggleDropdown(id) {
+      const item = document.getElementById(id);
+      const isOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.nav-item.is-open').forEach(el => {
+        el.classList.remove('is-open');
+        el.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('is-open');
+        item.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'true');
+      }
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-item')) {
+        document.querySelectorAll('.nav-item.is-open').forEach(el => {
+          el.classList.remove('is-open');
+          el.querySelector('[aria-expanded]').setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
